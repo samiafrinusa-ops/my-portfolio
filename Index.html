@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prospective CSE & AI Student | Portfolio & IELTS Quiz</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --border: #e2e8f0;
+      --good-bg: #dcfce7;
+      --good-text: #166534;
+      --bad-bg: #fee2e2;
+      --bad-text: #991b1b;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --card: #111827;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --border: #1e293b;
+      --good-bg: #14532d;
+      --good-text: #bbf7d0;
+      --bad-bg: #7f1d1d;
+      --bad-text: #fecaca;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: rgba(59, 130, 246, 0.12);
+      color: var(--accent);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .theme-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .target-word {
+      font-size: 1.75rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .sentence {
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 12px 14px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .correct {
+      background: var(--good-bg) !important;
+      color: var(--good-text) !important;
+      border-color: transparent !important;
+    }
+
+    .wrong {
+      background: var(--bad-bg) !important;
+      color: var(--bad-text) !important;
+      border-color: transparent !important;
+    }
+
+    .feedback {
+      min-height: 24px;
+      margin: 14px 0 6px;
+      font-weight: 600;
+    }
+
+    .primary-btn {
+      background: var(--accent);
+      color: #ffffff;
+      padding: 11px 18px;
+      margin-top: 8px;
+    }
+
+    .primary-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <span class="badge">CSE &amp; AI Applicant • Pabna, Bangladesh</span>
+      <button id="themeToggle" class="theme-btn">Dark Mode</button>
+    </div>
+
+    <section class="card">
+      <h1>Aspiring Computer Science &amp; AI Engineer</h1>
+      <p>
+        I am building practical digital learning tools and community-minded solutions from Pabna, Bangladesh.
+        My goal in Computer Science and AI is to create accessible, low-cost tools that help students learn
+        effectively and solve everyday problems.
+      </p>
+      <div class="tags">
+        <span class="tag">HTML &amp; CSS</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">AI-Assisted Web Building</span>
+        <span class="tag">Git &amp; GitHub Pages</span>
+        <span class="tag">Self-Initiated Community Work</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Interactive IELTS Vocabulary Mini-Quiz</h2>
+      <p>A lightweight practice tool built to help students test high-band academic vocabulary.</p>
+
+      <div id="quizArea">
+        <div class="quiz-meta">
+          <span id="qCounter">Question 1 of 6</span>
+          <span id="scoreText">Score: 0</span>
+        </div>
+        <div id="vocabWord" class="target-word">Word</div>
+        <p id="vocabSentence" class="sentence"></p>
+        <div id="optionsBox" class="options"></div>
+        <p id="feedbackText" class="feedback"></p>
+        <button id="nextBtn" class="primary-btn hidden">Next Word</button>
+      </div>
+
+      <div id="finishArea" class="hidden">
+        <h3>Practice Complete!</h3>
+        <p id="finalSummary"></p>
+        <button id="retryBtn" class="primary-btn">Practice Again</button>
+      </div>
+    </section>
+
+    <footer>
+      Built and deployed via GitHub Pages for undergraduate application portfolio.
+    </footer>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById("themeToggle");
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      toggleBtn.textContent = document.body.classList.contains("dark") ? "Light Mode" : "Dark Mode";
+    });
+
+    const quizData = [
+      {
+        word: "Ubiquitous",
+        sentence: "Accessible online study tools have become ______ among self-taught learners.",
+        options: ["Present everywhere", "Rarely available", "Overly expensive", "Outdated"],
+        answer: 0
+      },
+      {
+        word: "Pragmatic",
+        sentence: "A ______ plan focuses on realistic steps with limited time and resources.",
+        options: ["Impractical", "Practical and realistic", "Purely theoretical", "Careless"],
+        answer: 1
+      },
+      {
+        word: "Mitigate",
+        sentence: "Early preparation helps ______ last-minute stress before exams.",
+        options: ["Worsen", "Postpone", "Make less severe", "Ignore"],
+        answer: 2
+      },
+      {
+        word: "Resilient",
+        sentence: "Students stay ______ when they treat setbacks as feedback to improve.",
+        options: ["Able to recover quickly", "Easily defeated", "Rigid", "Indifferent"],
+        answer: 0
+      },
+      {
+        word: "Alleviate",
+        sentence: "Free educational websites can ______ barriers for students in smaller towns.",
+        options: ["Increase", "Complicate", "Ease or relieve", "Restrict"],
+        answer: 2
+      },
+      {
+        word: "Substantial",
+        sentence: "Consistent daily practice leads to ______ progress over time.",
+        options: ["Negligible", "Large and meaningful", "Temporary", "Accidental"],
+        answer: 1
+      }
+    ];
+
+    let idx = 0;
+    let score = 0;
+
+    const qCounter = document.getElementById("qCounter");
+    const scoreText = document.getElementById("scoreText");
+    const vocabWord = document.getElementById("vocabWord");
+    const vocabSentence = document.getElementById("vocabSentence");
+    const optionsBox = document.getElementById("optionsBox");
+    const feedbackText = document.getElementById("feedbackText");
+    const nextBtn = document.getElementById("nextBtn");
+    const quizArea = document.getElementById("quizArea");
+    const finishArea = document.getElementById("finishArea");
+    const finalSummary = document.getElementById("finalSummary");
+    const retryBtn = document.getElementById("retryBtn");
+
+    function renderQuestion() {
+      const item = quizData[idx];
+      qCounter.textContent = `Question ${idx + 1} of ${quizData.length}`;
+      scoreText.textContent = `Score: ${score}`;
+      vocabWord.textContent = item.word;
+      vocabSentence.textContent = `Example: "${item.sentence}"`;
+      feedbackText.textContent = "";
+      nextBtn.classList.add("hidden");
+      optionsBox.innerHTML = "";
+
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => handleChoice(btn, i, item.answer));
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function handleChoice(chosenBtn, chosenIndex, correctIndex) {
+      const buttons = optionsBox.querySelectorAll("button");
+      buttons.forEach(b => (b.disabled = true));
+
+      if (chosenIndex === correctIndex) {
+        chosenBtn.classList.add("correct");
+        feedbackText.textContent = "Correct!";
+        score++;
+        scoreText.textContent = `Score: ${score}`;
+      } else {
+        chosenBtn.classList.add("wrong");
+        buttons[correctIndex].classList.add("correct");
+        feedbackText.textContent = "Not quite — the correct meaning is highlighted.";
+      }
+      nextBtn.classList.remove("hidden");
+    }
+
+    nextBtn.addEventListener("click", () => {
+      idx++;
+      if (idx < quizData.length) {
+        renderQuestion();
+      } else {
+        quizArea.classList.add("hidden");
+        finishArea.classList.remove("hidden");
+        finalSummary.textContent = `You scored ${score} out of ${quizData.length}.`;
+      }
+    });
+
+    retryBtn.addEventListener("click", () => {
+      idx = 0;
+      score = 0;
+      finishArea.classList.add("hidden");
+      quizArea.classList.remove("hidden");
+      renderQuestion();
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>
